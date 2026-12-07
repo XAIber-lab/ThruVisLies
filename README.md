@@ -16,8 +16,8 @@ The models analyzed 1,168 misleading COVID-19 visualizations posted on X (Twitte
 | Appendix | [`appendix/ThruVisLies_Appendix.pdf`](appendix/ThruVisLies_Appendix.pdf) |
 | Prompts of the six experiments | [`prompts/`](prompts/) |
 | Authorial intent taxonomy: codebook and validation study | [`intent-taxonomy/`](intent-taxonomy/) |
-| COVID-19 Twitter dataset | [Hugging Face](https://huggingface.co/datasets/truevislies/twitter) |
-| VisLies dataset | [Hugging Face](https://huggingface.co/datasets/truevislies/vislies) |
+| COVID-19 Twitter dataset | [Hugging Face](https://huggingface.co/datasets/XAIber-lab/thruvislies-covid19) |
+| VisLies dataset | [GitHub](https://github.com/XAIber-lab/vislies-gallery) and [Hugging Face](https://huggingface.co/datasets/XAIber-lab/vislies-gallery) |
 | LLM outputs | [Hugging Face](https://huggingface.co/datasets/truevislies/results) |
 | Interactive explorer of the results | [COVID-19](https://huggingface.co/spaces/truevislies/explorer-twitter) and [VisLies](https://huggingface.co/spaces/truevislies/explorer-vislies) |
 
@@ -65,7 +65,7 @@ The optional LLM analysis tab sends the selected responses to a model chosen by 
 If you use this material, including the datasets and model outputs on Hugging Face, please cite the preprint of this work:
 
 ```bibtex
-@misc{blasilli2026thruvisliesassessing,
+@misc{blasilli2026thruvislies,
       title={ThruVisLies: Assessing How Multimodal LLMs Attribute Rhetoric and Authorial Intent in Misleading Visualizations},
       author={Graziano Blasilli and Marco Angelini},
       year={2026},
