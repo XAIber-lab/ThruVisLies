@@ -19,7 +19,7 @@ The models analyzed 1,168 misleading COVID-19 visualizations posted on X (Twitte
 | COVID-19 Twitter dataset | [Hugging Face](https://huggingface.co/datasets/XAIber-lab/thruvislies-covid19) |
 | VisLies dataset | [GitHub](https://github.com/XAIber-lab/vislies-gallery) and [Hugging Face](https://huggingface.co/datasets/XAIber-lab/vislies-gallery) |
 | LLM outputs | [Hugging Face](https://huggingface.co/datasets/XAIber-lab/thruvislies-results) |
-| Interactive explorer of the results | [COVID-19](https://huggingface.co/spaces/truevislies/explorer-twitter) and [VisLies](https://huggingface.co/spaces/truevislies/explorer-vislies) |
+| Interactive explorer of the results | [Hugging Face Space](https://huggingface.co/spaces/XAIber-lab/thruvislies-explorer), source in [`explorer/`](explorer/) |
 
 ## Experiments
 
@@ -57,8 +57,9 @@ It also contains the list of evaluated models (`models.csv`) and the data read b
 
 ## Interactive explorer
 
-Two web apps, one per corpus, let readers select visualizations and compare the responses and contribution scores of the 16 models in each experiment (Appendix A6).
-They run entirely in the browser and query the released results with DuckDB-WASM, so the COVID-19 explorer may take a moment to load.
+A web app lets readers choose a corpus, select visualizations and compare the responses and contribution scores of the 16 models in each experiment (Appendix A6).
+It runs entirely in the browser and reads the released data from Hugging Face; the first visualization opened in a COVID-19 experiment takes a few seconds, while that experiment's responses download.
+The source code is in [`explorer/`](explorer/), which also explains how to run it locally, and every push to `main` deploys it to the [Hugging Face Space](https://huggingface.co/spaces/XAIber-lab/thruvislies-explorer).
 The optional LLM analysis tab sends the selected responses to a model chosen by the reader (OpenAI, Anthropic, or a local OpenAI-compatible endpoint), using the reader's own API key directly from the browser.
 
 ## Citation

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThruVisLies · Explorer</title>
+  <meta name="description" content="Interactive explorer of how 16 multimodal LLMs attribute rhetoric and authorial intent in misleading visualizations.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/plot.css">
+  <link rel="stylesheet" href="css/items.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+  <!-- Top bar: options are filled in from js/config.js -->
+  <header id="topbar">
+    <h1>ThruVisLies <span>/ Explorer</span></h1>
+    <div class="sep"></div>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Dataset</span>
+      <select id="sel-dataset"></select>
+    </label>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Experiment</span>
+      <select id="sel-experiment"></select>
+    </label>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Key</span>
+      <select id="sel-key"></select>
+    </label>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Color by</span>
+      <select id="sel-color">
+        <option value="misleading">Misleading</option>
+        <option value="mean_sim">Mean agreement</option>
+        <option value="model">Model</option>
+      </select>
+    </label>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Filter</span>
+      <select id="sel-filter">
+        <option value="all">All items</option>
+        <option value="misleading">Misleading only</option>
+        <option value="not_misleading">Not misleading only</option>
+      </select>
+    </label>
+
+    <label class="ctrl-group">
+      <span class="ctrl-label">Plot mode</span>
+      <select id="sel-plotmode"></select>
+    </label>
+
+    <button id="btn-theme" class="btn-ghost" title="Toggle light/dark theme">☾ Dark</button>
+
+    <nav class="topbar-links">
+      <a href="https://doi.org/10.48550/arXiv.2604.01181" target="_blank" rel="noopener">Paper</a>
+      <a href="https://github.com/XAIber-lab/ThruVisLies" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+
+    <span id="status" class="loading">Initializing…</span>
+  </header>
+
+  <main id="main">
+
+    <!-- Left: scatterplot -->
+    <section id="left-panel">
+      <div class="panel-header">
+        <span id="plot-title" class="panel-title">UMAP</span>
+        <div id="plot-controls">
+          <button id="btn-reset" class="btn-ghost" title="Reload the data and reset the view">reset</button>
+          <button id="btn-clear" class="btn-ghost" title="Clear the selection">clear sel.</button>
+        </div>
+      </div>
+      <div id="plot-wrap">
+        <svg id="scatter-svg"></svg>
+        <div id="legend"></div>
+        <div id="sel-badge"></div>
+      </div>
+    </section>
+
+    <!-- Middle: item list -->
+    <section id="mid-panel">
+      <div class="panel-header">
+        <span id="mid-title" class="panel-title">Items</span>
+        <span id="item-count">—</span>
+      </div>
+
+      <div id="id-search-box">
+        <div class="id-search-row">
+          <input id="id-search-input" type="text" placeholder="item id, or id1, id2, id3 …" aria-label="Item ids to select">
+          <button id="id-search-btn">Select</button>
+        </div>
+        <div id="id-search-msg"></div>
+      </div>
+
+      <button id="analyse-btn" disabled>✦ Analyze selection with LLM</button>
+      <div id="item-list"><div class="empty-state">Loading items…</div></div>
+    </section>
+
+    <!-- Right: detail -->
+    <section id="right-panel">
+      <nav id="detail-tabs">
+        <div class="tab active" data-pane="image">Image &amp; Caption</div>
+        <div class="tab" data-pane="heatmap">Agreement &amp; Scores</div>
+        <div class="tab" data-pane="responses">Model Responses</div>
+        <div class="tab" data-pane="analysis">LLM Analysis</div>
+      </nav>
+      <div id="detail-content">
+        <div class="empty-state empty-detail">Select an item to inspect</div>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>

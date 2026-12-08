@@ -1,0 +1,58 @@
+/* Top bar and the three-panel layout. */
+
+/* ── Top bar ── */
+#topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  flex-shrink: 0;
+}
+#topbar h1 {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+#topbar h1 span { color: var(--text-dim); }
+.sep { width: 1px; height: 18px; background: var(--border); }
+.ctrl-group { display: flex; align-items: center; gap: 6px; }
+.ctrl-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.topbar-links { display: flex; gap: 10px; font-family: var(--mono); font-size: 10px; }
+.topbar-links a { color: var(--text-dim); text-decoration: none; }
+.topbar-links a:hover { color: var(--accent); }
+
+#status { margin-left: auto; font-family: var(--mono); font-size: 10px; color: var(--text-dim); }
+#status.loading { color: var(--yellow); }
+#status.error { color: var(--accent2); }
+#status.ready { color: var(--accent3); }
+
+/* ── Panels ── */
+#main { display: flex; flex: 1; overflow-x: auto; overflow-y: hidden; }
+
+.panel-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* The plot gives up space first; the detail panel keeps room for its charts. */
+#left-panel { display: flex; flex-direction: column; flex: 1 1 50%; min-width: 300px; border-right: 1px solid var(--border); }
+#mid-panel { display: flex; flex-direction: column; flex: 0 0 260px; border-right: 1px solid var(--border); }
+#right-panel { display: flex; flex-direction: column; flex: 1 1 40%; min-width: 380px; }

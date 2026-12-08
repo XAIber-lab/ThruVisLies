@@ -1,0 +1,50 @@
+name: Deploy explorer to Hugging Face
+
+# Uploads the explorer/ folder to the Hugging Face Space, which serves it as a static app.
+# Requires the repository secret HF_TOKEN: a Hugging Face token with write access to the Space.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'explorer/**'
+      - '.github/workflows/deploy-explorer.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-explorer
+  cancel-in-progress: true
+
+env:
+  SPACE_ID: XAIber-lab/thruvislies-explorer
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install huggingface_hub
+        run: pip install --upgrade huggingface_hub
+
+      - name: Upload explorer/ to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import os
+          from huggingface_hub import HfApi
+
+          HfApi().upload_folder(
+              repo_id=os.environ["SPACE_ID"],
+              repo_type="space",
+              folder_path="explorer",
+              # Mirror the folder: remove files that no longer exist in explorer/.
+              delete_patterns=["*", "**/*"],
+              commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub",
+          )
+          EOF

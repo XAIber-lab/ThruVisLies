@@ -1,0 +1,120 @@
+/* Design tokens, reset, form controls and shared utilities. */
+
+/* ── Tokens: dark (default) ── */
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161d;
+  --bg3: #1a1e28;
+  --border: #252a38;
+  --text: #c8cdd8;
+  --text-dim: #5a6070;
+  --text-hi: #eef0f4;
+  --accent: #4f8ef7;
+  --accent2: #e05c5c;
+  --accent3: #52c994;
+  --yellow: #f0c040;
+  --legend-bg: rgba(13, 15, 20, 0.88);
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+  --radius: 4px;
+}
+
+/* ── Tokens: light ── */
+body.light {
+  --bg: #f5f6f8;
+  --bg2: #eceef2;
+  --bg3: #e2e5eb;
+  --border: #cdd1da;
+  --text: #1e2230;
+  --text-dim: #7a8099;
+  --text-hi: #0a0c12;
+  --accent: #2563eb;
+  --accent2: #c0392b;
+  --accent3: #1a7a4a;
+  --yellow: #b45309;
+  --legend-bg: rgba(245, 246, 248, 0.92);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 13px;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { color: var(--accent); }
+
+/* ── Form controls ── */
+select,
+input[type=text],
+input[type=password] {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  outline: none;
+}
+select { cursor: pointer; }
+select:hover, input:hover, select:focus, input:focus { border-color: var(--accent); }
+select:disabled { opacity: 0.4; cursor: default; }
+option { background: var(--bg2); }
+option:disabled { color: var(--text-dim); }
+
+/* Small outlined button used across panels */
+.btn-ghost {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ── Shared ── */
+.empty-state {
+  color: var(--text-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 24px 12px;
+  text-align: center;
+}
+
+.panel-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.chip {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 1px 5px;
+  margin: 0 2px 2px 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
