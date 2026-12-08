@@ -1,13 +1,13 @@
 // Items of a dataset (posts or visualizations): ground-truth label, caption, details and images.
 //
 // They are read through the Hugging Face dataset viewer API, which serves the rows of the
-// dataset repo in pages of 100 (fetched in parallel) together with a link to each image.
+// dataset repo in pages (fetched in parallel) together with a link to each image.
 // Reading the parquet files with DuckDB instead would need one HTTP request per column and
 // row group, in sequence, and would download whole row groups of images to show one.
 
 import { DATASETS, HF_VIEWER } from '../config.js';
 
-const PAGE_SIZE = 100;
+const RETRY_DELAYS_MS = [1000, 3000, 6000];
 const itemCache = new Map(); // dataset key → Promise<Map<item_id, item>>
 
 function viewerUrl(endpoint, repo, params) {
@@ -15,10 +15,23 @@ function viewerUrl(endpoint, repo, params) {
   return `${HF_VIEWER}/${endpoint}?${query}`;
 }
 
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// The viewer can time out while it builds a page for the first time. Its error responses
+// carry no CORS header, so the browser reports them as "Failed to fetch": retry a few times.
 async function fetchJson(url) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`HTTP ${response.status} from the dataset viewer`);
-  return response.json();
+  let lastError;
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    if (attempt > 0) await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    try {
+      const response = await fetch(url);
+      if (response.ok) return await response.json();
+      lastError = new Error(`HTTP ${response.status}`);
+    } catch (e) {
+      lastError = e;
+    }
+  }
+  throw new Error(`the Hugging Face dataset viewer did not answer (${lastError.message}). Click reset to try again`);
 }
 
 export function loadItems(datasetKey) {
@@ -33,13 +46,14 @@ export function loadItems(datasetKey) {
 async function fetchItems(datasetKey) {
   const ds = DATASETS[datasetKey];
   const repo = ds.source.repo;
+  const pageSize = ds.viewerPageSize;
 
-  const first = await fetchJson(viewerUrl('rows', repo, { offset: 0, length: PAGE_SIZE }));
+  const first = await fetchJson(viewerUrl('rows', repo, { offset: 0, length: pageSize }));
   const total = first.num_rows_total;
   const offsets = [];
-  for (let offset = PAGE_SIZE; offset < total; offset += PAGE_SIZE) offsets.push(offset);
+  for (let offset = pageSize; offset < total; offset += pageSize) offsets.push(offset);
   const pages = [first, ...await Promise.all(
-    offsets.map(offset => fetchJson(viewerUrl('rows', repo, { offset, length: PAGE_SIZE }))),
+    offsets.map(offset => fetchJson(viewerUrl('rows', repo, { offset, length: pageSize }))),
   )];
 
   const items = new Map();

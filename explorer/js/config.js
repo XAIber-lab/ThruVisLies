@@ -34,6 +34,7 @@ export const DATASETS = {
     labelColumn: 'is_misleading',
     previewColumn: 'text',
     source: { repo: 'XAIber-lab/thruvislies-covid19' },
+    viewerPageSize: 100,
     detailFields: [
       { column: 'author', label: 'Author', type: 'text' },
       { column: 'date', label: 'Date', type: 'date' },
@@ -54,6 +55,7 @@ export const DATASETS = {
     labelColumn: null, // every VisLies visualization is misleading
     previewColumn: 'title',
     source: { repo: 'XAIber-lab/vislies-gallery' },
+    viewerPageSize: 25, // rows carry original-resolution images: small pages build faster
     detailFields: [
       { column: 'title', label: 'Title', type: 'text' },
       { column: 'year', label: 'Year', type: 'text' },
