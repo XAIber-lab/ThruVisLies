@@ -18,7 +18,7 @@ The models analyzed 1,168 misleading COVID-19 visualizations posted on X (Twitte
 | Authorial intent taxonomy: codebook and validation study | [`intent-taxonomy/`](intent-taxonomy/) |
 | COVID-19 Twitter dataset | [Hugging Face](https://huggingface.co/datasets/XAIber-lab/thruvislies-covid19) |
 | VisLies dataset | [GitHub](https://github.com/XAIber-lab/vislies-gallery) and [Hugging Face](https://huggingface.co/datasets/XAIber-lab/vislies-gallery) |
-| LLM outputs | [Hugging Face](https://huggingface.co/datasets/truevislies/results) |
+| LLM outputs | [Hugging Face](https://huggingface.co/datasets/XAIber-lab/thruvislies-results) |
 | Interactive explorer of the results | [COVID-19](https://huggingface.co/spaces/truevislies/explorer-twitter) and [VisLies](https://huggingface.co/spaces/truevislies/explorer-vislies) |
 
 ## Experiments
@@ -52,7 +52,8 @@ The 130 misleading visualizations of the [VisLies gallery](https://www.vislies.o
 
 ## LLM outputs
 
-For each corpus, the results repository contains the list of evaluated models (`models.csv`) and the raw JSON responses of the 16 models in every experiment (`responses/`), together with the data derived from the responses that feeds the explorer.
+The results repository contains the responses of the 16 models in every experiment, one row per response with the analysis, the misleadingness judgment, and the score and explanation for each category, for both corpora.
+It also contains the list of evaluated models (`models.csv`) and the data read by the explorer.
 
 ## Interactive explorer
 
